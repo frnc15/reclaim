@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Inflated by the enforcement service into a system overlay, so it uses plain widget classes and
+  explicit colours: there is no activity, no app theme, and no Compose lifecycle to host here.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/intervention_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF101413"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="28dp"
+        android:background="#FF18221F"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/intervention_eyebrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.12"
+            android:text="@string/intervention_eyebrow"
+            android:textAllCaps="true"
+            android:textColor="#FF7FE3B0"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/intervention_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/intervention_default_title"
+            android:textColor="#FFF2F5F3"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/intervention_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="#FFB9C4BF"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/intervention_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#FF8A968F"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/intervention_earn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="@string/intervention_earn" />
+
+        <Button
+            android:id="@+id/intervention_grace"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/intervention_grace" />
+
+        <Button
+            android:id="@+id/intervention_home"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/intervention_home" />
+    </LinearLayout>
+</FrameLayout>

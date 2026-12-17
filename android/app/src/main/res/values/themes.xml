@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Compose Material 3 theme owns all colours; this only removes the system
+         ActionBar and gives the window a matching starting background. -->
+    <style name="Theme.Reclaim" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/reclaim_ink</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

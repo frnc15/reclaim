@@ -1,0 +1,21 @@
+# Build output
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material never belongs in the repo
+*.jks
+*.keystore
+*.pk8
+keystore.properties
+
+# Secrets
+.env
+.env.*
+*.env

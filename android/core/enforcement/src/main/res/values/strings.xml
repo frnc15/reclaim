@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intervention_eyebrow">Reclaim</string>
+    <string name="intervention_default_title">Time is up</string>
+    <string name="intervention_earn">Earn more with a challenge</string>
+    <string name="intervention_grace">Take the grace minutes</string>
+    <string name="intervention_home">Back to the home screen</string>
+    <string name="accessibility_service_label">Reclaim enforcement</string>
+    <string name="accessibility_service_description">Reclaim watches which app is on screen so it can stop you when an allowance is spent. It reads the app name and window change events only — never the content of the screen — and nothing leaves this device.</string>
+    <string name="notification_channel_alerts">Allowance alerts</string>
+    <string name="notification_channel_service">Reclaim status</string>
+</resources>

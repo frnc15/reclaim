@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+
+        <!--
+          specialUse is the type a wellbeing overlay service gets approved under; the property below is
+          what the Play console form asks for and what `adb shell dumpsys activity services` shows.
+          startForeground() on Android 14+ fails without both the permission and this declaration.
+        -->
+        <service
+            android:name=".service.EnforcementService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Screens an intervention overlay when a self-imposed app allowance is spent" />
+        </service>
+
+        <!--
+          The accessibility service is user-enabled from Settings, so it is exported by definition and
+          guarded by BIND_ACCESSIBILITY_SERVICE. The config resource is what the user reads before
+          turning it on, which is why it names exactly one event type.
+        -->
+        <service
+            android:name=".service.ReclaimAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <receiver
+            android:name=".boot.EnforcementRestartReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
